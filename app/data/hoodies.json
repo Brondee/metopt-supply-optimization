@@ -1,0 +1,13 @@
+{
+  "risk": "expected",
+  "method": "simplex",
+  "capacity": 4,
+  "delivery": 3000,
+  "holding": 200,
+  "weeks": [
+    {"demand": 4, "factory_limit": 6, "dealer_limit": 3, "factory": 9000, "low": 8000, "high": 11000, "probability": 20},
+    {"demand": 3, "factory_limit": 2, "dealer_limit": 4, "factory": 9200, "low": 8800, "high": 11800, "probability": 40},
+    {"demand": 6, "factory_limit": 4, "dealer_limit": 4, "factory": 9100, "low": 8100, "high": 12100, "probability": 15},
+    {"demand": 2, "factory_limit": 3, "dealer_limit": 3, "factory": 9500, "low": 9000, "high": 12000, "probability": 50}
+  ]
+}
