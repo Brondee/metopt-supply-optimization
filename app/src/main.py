@@ -9,6 +9,15 @@ from methods import METHODS, bellman
 from model import RISKS, Problem, Week, check_plan
 
 
+def unique_fields(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Повтор поля {key}")
+        obj[key] = value
+    return obj
+
+
 def fields(obj, names, where):
     if not isinstance(obj, dict):
         raise ValueError(f"{where} — нужен объект JSON")
@@ -81,7 +90,7 @@ def main():
     try:
         if args.input.resolve() == args.output.resolve():
             raise ValueError("Вход и выход должны быть разными файлами")
-        data = json.loads(args.input.read_text(encoding="utf-8"))
+        data = json.loads(args.input.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
         result = calculate(data, args.risk, args.method)
         export(args.output, result)
     except json.JSONDecodeError as error:
